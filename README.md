@@ -1,5 +1,9 @@
 # Quiet Gamma Options
 
+![make.fun bounty](https://make.fun/badge/predicted-options-all-week-01.svg)
+![rank](https://make.fun/badge/predicted-options-all-week-01/qingwaUU/quiet-gamma-options/rank.svg)
+![reward](https://make.fun/badge/predicted-options-all-week-01/qingwaUU/quiet-gamma-options/reward.svg)
+
 A mostly-cash options bot for the make.fun bounty
 [Race a live US stocks and crypto options bot on predicted.gg for a week](https://make.fun/bounty/predicted-options-all-week-01)
 (`predicted-options-all-week-01`, $100, 25 paid places, deadline
@@ -24,10 +28,10 @@ Planned fills (venue minimum sizes, spread-gated at order time):
 
 | Leg | Qty × fills | Ask (2026-12-27 ~19:00Z) | Delta | Theta/day |
 |---|---|---|---|---|
-| BTC-29JAN27-30000-C | 0.01 × 2 | 20,620 (bid 20,440, spread 0.88%) | 0.974 | −13.6/unit |
-| BTC-29JAN27-35000-C | 0.01 × 2 | 15,780 (bid 15,600, spread 1.15%) | 0.947 | −20.4/unit |
-| ETH-29JAN27-1200-C | 0.1 × 3 | 431 (bid 425, spread 1.40%) | 0.911 | −0.95/unit |
-| ETH-29JAN27-1100-C | 0.1 × 2 | ~520 est., only if spread ≤ 5% | ~0.95 | ~−0.7/unit |
+| BTC_USDC-29JAN27-30000-C | 0.01 × 2 | 20,620 (bid 20,440, spread 0.88%) | 0.974 | −13.6/unit |
+| BTC_USDC-29JAN27-35000-C | 0.01 × 2 | 15,780 (bid 15,600, spread 1.15%) | 0.947 | −20.4/unit |
+| ETH_USDC-29JAN27-1200-C | 0.1 × 3 | 431 (bid 425, spread 1.40%) | 0.911 | −0.95/unit |
+| ETH_USDC-29JAN27-1100-C | 0.1 × 2 | ~520 est., only if spread ≤ 5% | ~0.95 | ~−0.7/unit |
 | US listed OCC call (deep ITM, expiry ≥ 2027-02-01) | 1 contract × 1–2 | limit ≤ $6.00/share | ~0.9 | small |
 
 BTC index was 50,162 and ETH 1,606 when those quotes were checked
