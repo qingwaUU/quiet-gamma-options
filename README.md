@@ -30,7 +30,12 @@ Planned fills (venue minimum sizes, spread-gated at order time):
 | ETH-29JAN27-1100-C | 0.1 × 2 | ~520 est., only if spread ≤ 5% | ~0.95 | ~−0.7/unit |
 | US listed OCC call (deep ITM, expiry ≥ 2027-02-01) | 1 contract × 1–2 | limit ≤ $6.00/share | ~0.9 | small |
 
-BTC index was 50,162 and ETH 1,606 when those quotes were checked.
+BTC index was 50,162 and ETH 1,606 when those quotes were checked
+(asks above are USD equivalents; Deribit's public ticker quotes premium
+in coin units, e.g. 0.409 BTC — `bot.py` prints the raw coin quote and
+gates on the unit-free spread percentage. A live dry-run on 2026-12-28
+showed all four legs inside the 5% gate: spreads 0.86% / 1.29% / 2.26% /
+1.39%.)
 Expiry 29JAN27 sits well after the Jan 4 deadline, so time decay over the
 scoring week is negligible and there is no expiry-week gamma blow-up.
 Later top-ups (same legs, same spread gate) bring the total to 12–16

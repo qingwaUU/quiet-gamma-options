@@ -278,9 +278,13 @@ class OrderPlacer:
         self.state_path = state_path
         self.execute = execute
         self.sent = []
+        # Dry-run shows the tags that WOULD be used, incrementing locally
+        # without touching persisted state, so a preview never burns or
+        # duplicates a real counter value.
+        self._dry_next = state["next_counter"]
 
     def place(self, symbol, qty, order_type="market", limit_price=None):
-        n = self.state["next_counter"]
+        n = self.state["next_counter"] if self.execute else self._dry_next
         tag = make_tag(self.commit8, n)
         body = {
             "client_order_id": tag,
@@ -296,6 +300,7 @@ class OrderPlacer:
         if not self.execute:
             print("DRY-RUN would POST /v1/orders %s" % json.dumps(body))
             self.sent.append({"tag": tag, "symbol": symbol, "dry_run": True})
+            self._dry_next = n + 1
             return None
         status, resp = http_json("POST", PREDICTED_BASE + "/v1/orders",
                                  api_key=self.api_key, payload=body)
@@ -338,7 +343,9 @@ def cmd_deribit(args, api_key, placer):
     for symbol, underlying, qty, fills in DERIBIT_PLAN:
         bid, ask, delta, theta = deribit_ticker(symbol)
         pct = spread_pct(bid, ask)
-        print("%s bid=%s ask=%s spread=%s delta=%s theta=%s"
+        # Deribit quotes option premium in the underlying coin (e.g. BTC),
+        # not USD; the spread percentage is unit-free either way.
+        print("%s bid=%s ask=%s (coin units) spread=%s delta=%s theta=%s"
               % (symbol, bid, ask,
                  ("%.2f%%" % pct) if pct is not None else "n/a",
                  delta, theta))
