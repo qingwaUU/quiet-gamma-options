@@ -47,10 +47,10 @@ DERIBIT_TICKER = "https://www.deribit.com/api/v2/public/ticker"
 # Expiry 29JAN27 is well after the 2027-01-04 deadline, so theta is tiny.
 DERIBIT_PLAN = [
     # symbol, underlying for instruments lookup, qty per fill, fills
-    ("BTC-29JAN27-30000-C", "BTC-USD", "0.01", 2),
-    ("BTC-29JAN27-35000-C", "BTC-USD", "0.01", 2),
-    ("ETH-29JAN27-1200-C", "ETH-USD", "0.1", 3),
-    ("ETH-29JAN27-1100-C", "ETH-USD", "0.1", 2),
+    ("BTC_USDC-29JAN27-30000-C", "BTC-USD", "0.01", 2),
+    ("BTC_USDC-29JAN27-35000-C", "BTC-USD", "0.01", 2),
+    ("ETH_USDC-29JAN27-1200-C", "ETH-USD", "0.1", 3),
+    ("ETH_USDC-29JAN27-1100-C", "ETH-USD", "0.1", 2),
 ]
 
 US_UNDERLYINGS = ["F", "BAC", "INTC", "XLF", "SPY", "QQQ", "AAPL"]
